@@ -54,7 +54,7 @@ button:active{transform:scale(.96)}
 @keyframes blink{0%,93%,100%{transform:scaleY(var(--lid,0))}96%{transform:scaleY(1)}}
 @keyframes jump{30%{transform:translateY(-34px) scale(var(--s,1))}60%{transform:translateY(0)}78%{transform:translateY(-8px)}}
 @keyframes purr{50%{transform:translateX(1.2px)}}
-.heart{position:absolute;left:50%;top:30%;font-size:20px;pointer-events:none;animation:rise 1.2s ease-out forwards}
+.heart{color:#e8607a;position:absolute;left:50%;top:30%;font-size:20px;pointer-events:none;animation:rise 1.2s ease-out forwards}
 @keyframes rise{to{transform:translate(var(--dx),-90px);opacity:0}}
 /* today */
 .today{display:flex;align-items:center;gap:14px;margin-bottom:10px}
