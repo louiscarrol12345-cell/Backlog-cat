@@ -1,250 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Backlog Cat</title>
-<meta name="claude:search" content="A virtual cat pet that grows as you finish a backlog of lectures across Physics, Maths and Chemistry. Mark lectures done, keep a streak, follow a daily target and watch a realistic cream cat grow. Installable like an app.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d2742">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14111f">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#e9f0f4;--panel:#fff;--ink:#1c2a3a;--mute:#5d6f82;--line:#cfdce6;--accent:#e9822a;--ai:#fff;--room:#cfe0ea;--floor:#b8cfc6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141b2e;--panel:#1d2742;--ink:#eef0f7;--mute:#9aa6c4;--line:#324064;--accent:#ffb254;--ai:#2a1a05;--room:#232f55;--floor:#2c3a63}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#141b2e;--panel:#1d2742;--ink:#eef0f7;--mute:#9aa6c4;--line:#324064;--accent:#ffb254;--ai:#2a1a05;--room:#232f55;--floor:#2c3a63}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:1.45rem;margin:6px 0;font-weight:700}
-.sub{color:var(--mute);margin:0 0 12px;font-size:.92rem}
-.room{position:relative;background:var(--room);border-radius:24px;overflow:hidden;height:340px;border:1px solid var(--line)}
-.floor{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--floor)}
-.moon{position:absolute;top:18px;right:22px;width:32px;height:32px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 30px #ffe9a888}
-#cat{position:absolute;left:50%;bottom:16px;width:250px;margin-left:-125px;cursor:pointer;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.3,1.3,.5,1);-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 5px rgba(0,0,0,.22))}
-#cat svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:br 3.6s ease-in-out infinite}
-@keyframes br{50%{transform:scaleY(1.013)}}
-.blink{animation:bl 5s infinite;transform-origin:center;transform-box:fill-box}
-@keyframes bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-.heart{position:absolute;bottom:150px;font-size:22px;color:#e5484d;pointer-events:none;animation:up 1.1s ease-out forwards}
-@keyframes up{to{transform:translateY(-90px);opacity:0}}
-@media (prefers-reduced-motion:reduce){#cat svg,.blink{animation:none}.heart{animation-duration:.01s}}
-.tag{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 2px 6px}
-.tag b{font-size:1.1rem}.tag span{color:var(--mute);font-size:.92rem;text-align:right}
-.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#2f9e8f;border-radius:99px;transition:width .6s}
-.say{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}
-button{font:inherit;cursor:pointer;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 12px;min-height:46px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.btns{display:flex;gap:10px}
-button.main{flex:1;background:var(--accent);color:var(--ai);border-color:transparent;font-weight:700;font-size:1.02rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center}
-.stat b{display:block;font-size:1.25rem}.stat small{color:var(--mute);font-size:.76rem}
-h2{font-size:1rem;margin:20px 2px 8px}
-.subs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.subs button{text-align:left;padding:9px 11px;position:relative;overflow:hidden}
-.subs button[aria-pressed=true]{border:2px solid var(--c)}
-.subs small{display:block;color:var(--mute)}
-.subs i{position:absolute;left:0;bottom:0;height:4px;background:var(--c)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;margin-top:10px}
-.grid button{min-height:34px;padding:0;font-size:.72rem;border-radius:9px;color:var(--mute)}
-.grid button.on{background:var(--c);border-color:transparent;color:#fff}
-.stages{display:flex;flex-wrap:wrap;gap:6px}
-.stages span{padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mute);font-size:.84rem}
-.stages span.got{background:var(--panel);color:var(--ink);border-color:#2f9e8f}
-.set{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{color:var(--mute);font-size:.85rem}
-input{font:inherit;width:100%;margin-top:3px;padding:9px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.link{background:none;border:none;color:var(--mute);text-decoration:underline;min-height:0;padding:6px}
-footer{color:var(--mute);text-align:center;font-size:.85rem;margin:24px 0 10px}
-#inst{display:none}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
-<header><h1>Backlog Cat</h1><button id="inst">Install app</button></header>
-<p class="sub" id="plan"></p>
-
-<div class="room"><div class="moon"></div><div class="floor"></div>
-<div id="cat" role="button" tabindex="0" aria-label="Pet the cat"></div></div>
-
-<div class="tag"><b id="stageName"></b><span id="catLine"></span></div>
-<div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="fill"></i></div>
-<div class="say" id="say"></div>
-
-<div class="btns"><button class="main" id="doneBtn">I finished a lecture</button><button id="undoBtn">Undo</button></div>
-<div class="stats">
-<div class="stat"><b id="sDone">0</b><small>done</small></div>
-<div class="stat"><b id="sLeft">0</b><small>left</small></div>
-<div class="stat"><b id="sStreak">0</b><small>day streak</small></div>
-<div class="stat"><b id="sToday">0</b><small>today</small></div></div>
-
-<h2>Subjects</h2>
-<div class="subs" id="subs"></div>
-<div class="grid" id="grid"></div>
-
-<h2>Growth stages</h2>
-<div class="stages" id="stages"></div>
-
-<h2>Settings</h2>
-<div class="set">
-<label>Cat name<input id="name" maxlength="16"></label><span></span>
-<label>Physics lectures<input id="t_phy" type="number" min="0" max="500"></label>
-<label>Maths lectures<input id="t_mat" type="number" min="0" max="500"></label>
-<label>Physical chem lectures<input id="t_pc" type="number" min="0" max="500"></label>
-<label>Inorganic chem lectures<input id="t_ic" type="number" min="0" max="500"></label>
-<label>Lectures per day (Mon–Sat)<input id="wk" type="number" min="1" max="20"></label>
-<label>Lectures on Sunday<input id="sun" type="number" min="0" max="20"></label>
-</div>
-<p><button class="link" id="reset">Reset everything</button></p>
-<p class="sub" id="ios">On iPhone: tap Share, then Add to Home Screen.</p>
-<footer>Built by Saurya</footer>
+  <header><h1>Backlog Cat 🐾</h1><div id="streak" class="chip"></div></header>
+  <section class="card cat">
+    <div id="cat"></div>
+    <div id="stage" class="stage"></div>
+    <div id="msg" class="msg"></div>
+    <div class="bar"><div id="fill"></div></div>
+    <div id="pct" class="small"></div>
+  </section>
+  <section class="card">
+    <h2>Today</h2>
+    <div id="today" class="small"></div>
+    <div id="subjects"></div>
+  </section>
+  <section class="card">
+    <h2>Plan</h2>
+    <div id="plan" class="plan"></div>
+    <div class="row">
+      <label>Mon–Sat per day <input id="daily" type="number" min="0.5" max="20" step="0.5"></label>
+      <label>Sunday <input id="sunday" type="number" min="0.5" max="20" step="0.5"></label>
+    </div>
+  </section>
+  <details class="card">
+    <summary>Edit lecture counts / reset</summary>
+    <div id="totals" class="row"></div>
+    <button id="reset" class="danger">Reset all progress</button>
+  </details>
+  <footer class="small">Built by Saurya</footer>
 </main>
-
-<script>
-const KEY='backlogCat.v2';
-const SUBJ=[{id:'phy',n:'Physics',c:'#3f86e0'},{id:'mat',n:'Maths',c:'#e0583f'},{id:'pc',n:'Physical Chem',c:'#23907f'},{id:'ic',n:'Inorganic Chem',c:'#9a5fd0'}];
-const STAGES=[{n:'newborn kitten',at:0},{n:'kitten',at:.12},{n:'curious cat',at:.35},{n:'strong cat',at:.6},{n:'scholar cat',at:.85},{n:'champion cat',at:1}];
-const $=id=>document.getElementById(id);
-const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-const today=()=>iso(Date.now());
-const dd=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
-let S={name:'Mochi',t:{phy:64,mat:31,pc:42,ic:40},wk:4,sun:2,done:{},order:[],start:'',sel:'phy'};
-try{const r=JSON.parse(localStorage.getItem(KEY));if(r)S=Object.assign(S,r)}catch(e){}
-SUBJ.forEach(s=>{S.done[s.id]=S.done[s.id]||{}});
-if(!S.start)S.start=today();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const total=()=>SUBJ.reduce((a,s)=>a+S.t[s.id],0);
-const cnt=s=>Object.keys(S.done[s.id]).length;
-const countAll=()=>SUBJ.reduce((a,s)=>a+cnt(s),0);
-const goalFor=d=>d.getDay()===0?+S.sun:+S.wk;
-
-function stats(){
-  const all=[];SUBJ.forEach(s=>all.push(...Object.values(S.done[s.id])));
-  const set=new Set(all),t=today(),todayN=all.filter(d=>d===t).length;
-  let streak=0,d=set.has(t)?t:iso(Date.now()-864e5);
-  while(set.has(d)){streak++;d=iso(new Date(d+'T00:00').getTime()-864e5)}
-  const last=[...set].sort().pop();
-  return{todayN,streak,gap:last?dd(last,t):null};
-}
-function finishDate(todayN){
-  let r=total()-countAll();if(r<=0)return null;
-  const d=new Date();let first=true;
-  for(let n=0;n<400;n++){let g=goalFor(d);if(first)g=Math.max(0,g-todayN);r-=g;first=false;if(r<=0)return d;d.setDate(d.getDate()+1)}
-  return null;
-}
-
-function eye(cx,cy,g,R,closed,kit){
-  if(closed)return '<path d="M'+(cx-R)+' '+cy+'Q'+cx+' '+(cy+R*.8)+' '+(cx+R)+' '+cy+'" stroke="#8d6034" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-  return '<g class="blink"><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="url(#'+g+')" stroke="#27312f" stroke-width="1.7"/>'
-  +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(kit?4:2.7)+'" ry="'+(R*.66)+'" fill="#0a0a0a"/>'
-  +'<circle cx="'+(cx+R*.32)+'" cy="'+(cy-R*.36)+'" r="2.8" fill="#fff" opacity=".9"/><circle cx="'+(cx-R*.35)+'" cy="'+(cy+R*.4)+'" r="1.4" fill="#fff" opacity=".6"/>'
-  +'<path d="M'+(cx-R-1)+' '+(cy+1)+'Q'+cx+' '+(cy-R*1.35)+' '+(cx+R+1)+' '+(cy+1)+'" stroke="#b27b47" stroke-width="2" fill="none" opacity=".55"/></g>';
-}
-
-function catSVG(st,mood){
-  const kit=st<2,R=kit?14:12.5,bs=(.74+.05*st).toFixed(2),sl=mood==='sleepy';
-  const defs='<defs>'
-  +'<radialGradient id="fg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#fffdf7"/><stop offset=".65" stop-color="#fbeedb"/><stop offset="1" stop-color="#e8cba4"/></radialGradient>'
-  +'<radialGradient id="gg"><stop offset="0" stop-color="#e5832f" stop-opacity=".85"/><stop offset="1" stop-color="#e5832f" stop-opacity="0"/></radialGradient>'
-  +'<radialGradient id="pk"><stop offset="0" stop-color="#f7b9bb"/><stop offset="1" stop-color="#d8767f"/></radialGradient>'
-  +'<radialGradient id="e1"><stop offset="0" stop-color="#a6cdc6"/><stop offset=".65" stop-color="#417f87"/><stop offset="1" stop-color="#1f4950"/></radialGradient>'
-  +'<radialGradient id="e2"><stop offset="0" stop-color="#bfe3fb"/><stop offset=".6" stop-color="#4ba2ea"/><stop offset="1" stop-color="#1d5cae"/></radialGradient>'
-  +'<filter id="fur" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" result="d"/>'
-  +'<feTurbulence type="fractalNoise" baseFrequency="1.3 .22" numOctaves="2" seed="8" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 .5 0 0 0 0 .33 0 0 0 0 .16 0 0 0 .7 -.2" result="t"/><feComposite in="t" in2="d" operator="in" result="tc"/><feMerge><feMergeNode in="d"/><feMergeNode in="tc"/></feMerge></filter></defs>';
-  const body='<g filter="url(#fur)">'
-  +'<path d="M172 262Q232 262 222 200" fill="none" stroke="#fbeedb" stroke-width="20" stroke-linecap="round"/><path d="M172 262Q232 262 222 200" fill="none" stroke="#e8a15b" stroke-width="20" stroke-dasharray="6 16" opacity=".55"/>'
-  +'<g transform="translate(120 270) scale('+bs+') translate(-120 -270)"><ellipse cx="120" cy="212" rx="64" ry="60" fill="url(#fg)"/><ellipse cx="120" cy="226" rx="34" ry="40" fill="#fffdf8" opacity=".85"/><ellipse cx="76" cy="212" rx="22" ry="32" fill="url(#gg)"/>'
-  +'<rect x="92" y="215" width="24" height="52" rx="12" fill="#fdf1de"/><rect x="124" y="215" width="24" height="52" rx="12" fill="#fdf1de"/><ellipse cx="104" cy="268" rx="17" ry="10" fill="#fffaf0"/><ellipse cx="136" cy="268" rx="17" ry="10" fill="#fffaf0"/>'
-  +'<path d="M98 266v6M104 265v7M110 266v6M130 266v6M136 265v7M142 266v6" stroke="#dcc3a0" stroke-width="1.4" stroke-linecap="round"/></g>'
-  +'<path d="M64 102Q56 52 70 30Q100 44 112 78Z" fill="url(#fg)"/><path d="M176 102Q184 52 170 30Q140 44 128 78Z" fill="url(#fg)"/>'
-  +'<path d="M73 90Q68 56 77 42Q96 55 104 78Z" fill="url(#pk)" opacity=".9"/><path d="M167 90Q172 56 163 42Q144 55 136 78Z" fill="url(#pk)" opacity=".9"/>'
-  +'<path d="M66 96Q60 56 70 36" stroke="#e5832f" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"/>'
-  +'<ellipse cx="120" cy="120" rx="60" ry="50" fill="url(#fg)"/><ellipse cx="64" cy="136" rx="14" ry="12" fill="#fdf1de"/><ellipse cx="176" cy="136" rx="14" ry="12" fill="#fdf1de"/>'
-  +'<ellipse cx="88" cy="130" rx="18" ry="14" fill="url(#gg)"/><ellipse cx="156" cy="128" rx="13" ry="11" fill="url(#gg)" opacity=".6"/><ellipse cx="120" cy="84" rx="30" ry="16" fill="url(#gg)" opacity=".6"/>'
-  +'<ellipse cx="120" cy="147" rx="24" ry="16" fill="#fffdf8" opacity=".9"/>'
-  +'<path d="M120 70V94M108 72Q105 86 103 98M132 72Q135 86 137 98M96 80Q91 90 91 100M144 80Q149 90 149 100" stroke="#df8a3a" stroke-width="4.2" stroke-linecap="round" fill="none" opacity=".8"/></g>';
-  const face=eye(93,113,'e1',R,sl,kit)+eye(147,113,'e2',R,sl,kit)
-  +'<path d="M111 131Q120 127 129 131Q125 141 120 144Q115 141 111 131Z" fill="url(#pk)" stroke="#c4666f" stroke-width=".8"/>'
-  +'<path d="M120 144V150M120 150Q112 158 104 153M120 150Q128 158 136 153" stroke="#b67880" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
-  let w1='';['M98 146Q70 138 44 140','M98 150Q70 150 42 156','M100 154Q74 162 50 172'].forEach(a=>{w1+='<path d="'+a+'" stroke="rgba(90,70,50,.35)" stroke-width="2.2" fill="none"/><path d="'+a+'" stroke="#fffdf8" stroke-width="1" fill="none"/>'});
-  const wh='<g>'+w1+'</g><g transform="translate(240 0) scale(-1 1)">'+w1+'</g>';
-  let acc='';
-  if(st>=2)acc+='<path d="M82 166Q120 190 158 166L156 177Q120 202 84 177Z" fill="#2c6fbb"/><circle cx="120" cy="193" r="6" fill="#f2c13c" stroke="#b88a14"/>';
-  if(st>=3)acc+='<g transform="translate(150 250) rotate(-8)"><rect width="46" height="26" rx="3" fill="#3b5fb8"/><rect x="3" y="3" width="40" height="20" fill="#f6f1e6"/><path d="M23 3V23" stroke="#3b5fb8" stroke-width="2"/></g>';
-  if(st>=4)acc+='<g fill="rgba(255,255,255,.1)" stroke="#2a2a33" stroke-width="2.4"><circle cx="93" cy="113" r="19"/><circle cx="147" cy="113" r="19"/></g><path d="M112 112Q120 106 128 112" stroke="#2a2a33" stroke-width="2.4" fill="none"/>';
-  if(st>=5)acc+='<path d="M100 62V74Q120 84 140 74V62Z" fill="#1d2a44"/><path d="M78 56L120 38L162 56L120 72Z" fill="#26375c" stroke="#111b30"/><path d="M156 58L162 84" stroke="#f2c13c" stroke-width="2"/><circle cx="162" cy="86" r="3.5" fill="#f2c13c"/>';
-  if(sl)acc+='<text x="170" y="60" font-size="20" fill="#9aa6c4" font-family="system-ui">z z</text>';
-  return '<svg viewBox="0 0 240 285" aria-hidden="true">'+defs+body+face+wh+acc+'</svg>';
-}
-
-function sayLine(st,c,T){
-  if(c>=T)return S.name+' wears the cap. Every lecture is done.';
-  if(c===0)return S.name+' is tiny and hungry for lectures. Finish the first one.';
-  if(st.gap>=2)return S.name+' fell asleep. No lecture for '+st.gap+' days. One lecture wakes it up.';
-  const g=goalFor(new Date());
-  if(st.todayN>=g)return 'Today’s goal is done. '+S.name+' is purring.';
-  if(st.todayN===0&&st.gap===1)return S.name+' is waiting for the first lecture today. Your streak is '+st.streak+' days.';
-  return S.name+' is growing. '+(g-st.todayN)+' more today to hit the goal.';
-}
-
-function render(){
-  const T=total(),c=countAll(),p=T?Math.min(1,c/T):0,st=stats();
-  let si=c>=T&&T>0?5:0;STAGES.forEach((s,i)=>{if(i<5&&p>=s.at)si=Math.max(si,i)});
-  if(c>=T&&T>0)si=5;
-  const mood=c===0?'ok':st.gap>=2?'sleepy':st.todayN>0?'happy':'ok';
-  $('cat').innerHTML=catSVG(si,mood);
-  $('cat').style.transform='scale('+(.46+.54*p).toFixed(3)+')';
-  $('stageName').textContent=S.name+' the '+STAGES[si].n;
-  $('catLine').textContent='Day '+(dd(S.start,today())+1)+' · '+c+'/'+T+' · '+Math.round(p*100)+'%';
-  $('fill').style.width=(p*100)+'%';$('bar').setAttribute('aria-valuenow',Math.round(p*100));
-  $('say').textContent=sayLine(st,c,T);
-  $('sDone').textContent=c;$('sLeft').textContent=Math.max(0,T-c);$('sStreak').textContent=st.streak;
-  $('sToday').textContent=st.todayN+'/'+goalFor(new Date());
-  const f=finishDate(st.todayN);
-  $('plan').textContent=f?'At '+S.wk+' a day and '+S.sun+' on Sundays, you finish on '+f.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+'.':(T>0&&c>=T?'Backlog cleared.':'Set a daily pace in settings.');
-  $('stages').innerHTML=STAGES.map((s,i)=>'<span class="'+(i<=si?'got':'')+'">'+s.n+'</span>').join('');
-  $('subs').innerHTML=SUBJ.map(s=>{const n=cnt(s),t=S.t[s.id];return '<button data-s="'+s.id+'" style="--c:'+s.c+'" aria-pressed="'+(S.sel===s.id)+'">'+s.n+'<small>'+n+' of '+t+'</small><i style="width:'+(t?n/t*100:0)+'%"></i></button>'}).join('');
-  const cur=SUBJ.find(s=>s.id===S.sel);let g='';
-  for(let i=0;i<S.t[cur.id];i++){const on=S.done[cur.id][i]!==undefined;g+='<button data-i="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'" aria-label="'+cur.n+' lecture '+(i+1)+'">'+(i+1)+'</button>'}
-  $('grid').style.setProperty('--c',cur.c);$('grid').innerHTML=g;
-  $('name').value=S.name;SUBJ.forEach(s=>$('t_'+s.id).value=S.t[s.id]);$('wk').value=S.wk;$('sun').value=S.sun;
-}
-
-function hearts(n){const r=$('cat').parentElement;for(let k=0;k<n;k++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=(42+Math.random()*16)+'%';h.style.animationDelay=(k*.12)+'s';r.appendChild(h);setTimeout(()=>h.remove(),1500)}}
-function mark(sid,i){
-  const d=S.done[sid];
-  if(d[i]!==undefined){delete d[i];S.order=S.order.filter(x=>x!==sid+':'+i)}else{d[i]=today();S.order.push(sid+':'+i);hearts(3)}
-  save();render();
-}
-$('doneBtn').onclick=()=>{
-  const order=[S.sel,...SUBJ.map(s=>s.id).filter(x=>x!==S.sel)];
-  for(const sid of order)for(let i=0;i<S.t[sid];i++)if(S.done[sid][i]===undefined){S.sel=sid;mark(sid,i);return}
-};
-$('undoBtn').onclick=()=>{const k=S.order.pop();if(k){const[s,i]=k.split(':');delete S.done[s][i];save();render()}};
-$('subs').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=b.dataset.s;save();render()}};
-$('grid').onclick=e=>{const b=e.target.closest('button');if(b)mark(S.sel,+b.dataset.i)};
-$('cat').onclick=()=>hearts(4);
-$('cat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hearts(4)}};
-$('name').onchange=e=>{S.name=e.target.value.trim()||'Mochi';save();render()};
-SUBJ.forEach(s=>{$('t_'+s.id).onchange=e=>{const v=Math.max(0,Math.min(500,+e.target.value||0));S.t[s.id]=v;Object.keys(S.done[s.id]).forEach(k=>{if(+k>=v)delete S.done[s.id][k]});S.order=S.order.filter(k=>{const[a,b]=k.split(':');return a!==s.id||+b<v});save();render()}});
-$('wk').onchange=e=>{S.wk=Math.max(1,+e.target.value||4);save();render()};
-$('sun').onchange=e=>{S.sun=Math.max(0,+e.target.value||0);save();render()};
-let armed=false;
-$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to erase all progress';setTimeout(()=>{armed=false;$('reset').textContent='Reset everything'},4000);return}
-  SUBJ.forEach(s=>S.done[s.id]={});S.order=[];S.start=today();armed=false;$('reset').textContent='Reset everything';save();render()};
-
-let dp=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').style.display='block';$('ios').style.display='none'});
-$('inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('inst').style.display='none'}};
-if(matchMedia('(display-mode: standalone)').matches)$('ios').style.display='none';
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
-render();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
